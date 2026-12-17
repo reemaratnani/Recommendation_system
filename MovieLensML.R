@@ -62,3 +62,23 @@ removed <- anti_join(temp, final_holdout_test)
 edx <- rbind(edx, removed)
 
 rm(dl, ratings, movies, test_index, temp, movielens, removed)
+##########################################################
+# 2. Exploratory Data Analysis on edx
+##########################################################
+
+# Check Dimensions and missing values
+cat("Rows in edx:", nrow(edx), "\n")
+cat("Columns in edx:", ncol(edx), "\n")
+colSums(is.na(edx))
+
+# unique users and unique movies
+n_users <- n_distinct(edx$userId)
+n_movies <- n_distinct(edx$movieId)
+cat("Unique users: ", n_users, "| Unique movies: ", n_movies, "\n")
+
+# Rating distribution ( 0.5 increments; half-stars vs whole-stars)
+rating_summary <- edx %>%
+  count(rating) %>%
+  mutate(prop = n / sum(n))
+print(rating_summary)
+
